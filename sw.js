@@ -1,5 +1,5 @@
 // Speichert das ganze Spiel auf dem Gerät. Bei jeder Änderung am Spiel VERSION hochzählen.
-const VERSION = 'gpw-1', DATEIEN = [
+const VERSION = 'gpw-2', DATEIEN = [
  "./",
  "app.css",
  "app.js",

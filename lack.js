@@ -6,7 +6,7 @@ const NUMMERN = [7, 23, 11, 48, 31, 4, 62, 19, 88, 27, 55, 14, 36, 9, 72, 41, 18
 const Lack = (() => {
   const coarse = matchMedia('(pointer: coarse)').matches, F = '"Saira Condensed","Arial Narrow",sans-serif', cache = {};
   const tex = c => { const t = new THREE.CanvasTexture(c); t.flipY = false; t.wrapS = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; return t; };
-  const leer = (w, h) => { const c = document.createElement('canvas'), s = coarse ? .5 : 1; c.width = w * s; c.height = h * s; const x = c.getContext('2d'); x.scale(s, s); x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'lighter'; x.textAlign = 'center'; x.textBaseline = 'middle'; return [c, x]; };
+  const leer = (w, h) => { const c = document.createElement('canvas'), s = coarse && GFX.q < 3 ? .5 : 1; c.width = w * s; c.height = h * s; const x = c.getContext('2d'); x.scale(s, s); x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'lighter'; x.textAlign = 'center'; x.textBaseline = 'middle'; return [c, x]; };
   // Teamnamen (2 x 6), Startnummern (6 x 4) und Schriftband der Reifen
   const namen = () => { if (cache.n) return cache.n; const [c, x] = leer(2048, 576); x.fillStyle = '#f00'; Lack.teams.forEach((t, i) => { x.font = `italic 800 74px ${F}`; x.fillText(t.toUpperCase(), (i % 2) * 600 + 300, (i >> 1) * 82 + 45, 570); });
     NUMMERN.forEach((n, i) => { x.font = `italic 800 126px ${F}`; x.fillText(n, 1200 + (i % 6) * 141 + 68, (i / 6 | 0) * 123 + 68, 128); });
