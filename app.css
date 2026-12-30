@@ -1,0 +1,17 @@
+@font-face{font-family:"Saira Condensed";font-weight:500;font-display:swap;src:url(fonts/saira-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-weight:600;font-display:swap;src:url(fonts/saira-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-weight:700;font-display:swap;src:url(fonts/saira-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-weight:800;font-display:swap;src:url(fonts/saira-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:400;font-display:swap;src:url(fonts/saira-semi-condensed-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:500;font-display:swap;src:url(fonts/saira-semi-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Saira Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/saira-semi-condensed-latin-600-normal.woff2) format("woff2")}
+/* Notch und Home-Balken: Das 3D-Bild füllt alles, die Bedienung bleibt im sicheren Bereich */
+:root{--o:env(safe-area-inset-top,0px);--r:env(safe-area-inset-right,0px);--u:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px)}
+body #hud{inset:var(--o) var(--r) var(--u) var(--l)}
+body #menu{inset:var(--o) var(--r) var(--u) var(--l)}
+body #sheet{margin:var(--o) var(--r) var(--u) 0}
+body .dlg{border:solid transparent;border-width:var(--o) var(--r) var(--u) var(--l);background-clip:border-box}
+body #intro{margin:0 0 var(--u) var(--l)}
+html,body{overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+/* Vom Home-Bildschirm gestartet ist es immer Vollbild, der Knopf dafür entfällt */
+.app #voll,.app #bf{display:none!important}
